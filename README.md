@@ -9,6 +9,16 @@ analytics, and budgeting — built as a frontend-only React app. There is no
 backend: it's architected so a real one can be dropped in later without
 touching the UI.
 
+## Screenshots
+
+| Landing | Dashboard |
+| --- | --- |
+| ![Landing](docs/screenshots/01-landing.png) | ![Dashboard](docs/screenshots/02-dashboard.png) |
+
+| Analytics | Settlements |
+| --- | --- |
+| ![Analytics](docs/screenshots/03-analytics.png) | ![Settlements](docs/screenshots/04-settlements.png) |
+
 ## Features
 
 - **Simulated authentication** — signup, login, logout, "forgot password"

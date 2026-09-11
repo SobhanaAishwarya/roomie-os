@@ -1,0 +1,163 @@
+:root {
+  --bg: #fbf6f2;
+  --surface: #ffffff;
+  --surface-2: #fdece1;
+  --text: #241a14;
+  --text-muted: #7a6a60;
+  --border: #f0e2d6;
+
+  --accent: #ff5a3c;
+  --accent-2: #ffb238;
+  --accent-hover: #e5432a;
+  --accent-bg-soft: rgba(255, 90, 60, 0.1);
+
+  --positive: #0f9d58;
+  --positive-bg: #e6f6ec;
+  --negative: #d93025;
+  --negative-bg: #fce8e6;
+  --warning: #b45309;
+  --warning-bg: #fef3c7;
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
+  --neutral-bg: #f4ece5;
+
+  --hero-bg-from: #fff1e8;
+  --hero-bg-to: #fbf6f2;
+
+  --shadow-sm: 0 2px 10px rgba(23, 23, 43, 0.06);
+  --shadow-md: 0 8px 28px rgba(23, 23, 43, 0.1);
+  --shadow-lg: 0 16px 48px rgba(23, 23, 43, 0.16);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --font-body: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Manrope', 'Inter', system-ui, sans-serif;
+
+  --sidebar-w: 248px;
+  --topbar-h: 64px;
+
+  font: 15px/1.5 var(--font-body);
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #18120e;
+    --surface: #241a15;
+    --surface-2: #2c1f18;
+    --text: #f5ece5;
+    --text-muted: #b3a196;
+    --border: #3a2b22;
+
+    --accent: #ff8a63;
+    --accent-2: #ffc670;
+    --accent-hover: #ff9f7d;
+    --accent-bg-soft: rgba(255, 138, 99, 0.16);
+
+    --positive: #4ade80;
+    --positive-bg: rgba(74, 222, 128, 0.12);
+    --negative: #f87171;
+    --negative-bg: rgba(248, 113, 113, 0.12);
+    --warning: #fbbf24;
+    --warning-bg: rgba(251, 191, 36, 0.14);
+    --info: #60a5fa;
+    --info-bg: rgba(96, 165, 250, 0.14);
+    --neutral-bg: #2c1f18;
+
+    --hero-bg-from: #241a15;
+    --hero-bg-to: #18120e;
+
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #18120e;
+  --surface: #241a15;
+  --surface-2: #2c1f18;
+  --text: #f5ece5;
+  --text-muted: #b3a196;
+  --border: #3a2b22;
+
+  --accent: #ff8a63;
+  --accent-2: #ffc670;
+  --accent-hover: #ff9f7d;
+  --accent-bg-soft: rgba(255, 138, 99, 0.16);
+
+  --positive: #4ade80;
+  --positive-bg: rgba(74, 222, 128, 0.12);
+  --negative: #f87171;
+  --negative-bg: rgba(248, 113, 113, 0.12);
+  --warning: #fbbf24;
+  --warning-bg: rgba(251, 191, 36, 0.14);
+  --info: #60a5fa;
+  --info-bg: rgba(96, 165, 250, 0.14);
+  --neutral-bg: #2c1f18;
+
+  --hero-bg-from: #241a15;
+  --hero-bg-to: #18120e;
+
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1, h2, h3, h4 {
+  margin: 0 0 12px;
+  font-family: var(--font-heading);
+}
+
+p {
+  margin: 0 0 8px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+input, select, textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}

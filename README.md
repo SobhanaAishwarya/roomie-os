@@ -165,3 +165,7 @@ an expense-splitting and debt-simplification algorithm · recurring-event
 and rotation scheduling logic · form validation · data modeling · role-based
 UI · responsive layout · error/empty/loading states · charting · and a
 concrete plan for connecting a real backend without rewriting the frontend.
+
+---
+
+© 2026 Kantapalli Sobhana Aishwarya. All rights reserved. Shared for portfolio viewing; please ask before reusing.

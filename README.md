@@ -2,10 +2,10 @@
 
 **Everything your shared home needs, in one place.**
 
-RoomieOS is a complete shared-household management platform — expenses,
+RoomieOS is a complete shared-household management platform - expenses,
 settlements, recurring bills, chores, groceries, shared inventory,
 maintenance tracking, a shared calendar, notifications, an activity feed,
-analytics, and budgeting — built as a frontend-only React app. There is no
+analytics, and budgeting - built as a frontend-only React app. There is no
 backend: it's architected so a real one can be dropped in later without
 touching the UI.
 
@@ -21,29 +21,29 @@ touching the UI.
 
 ## Features
 
-- **Simulated authentication** — signup, login, logout, "forgot password"
+- **Simulated authentication** - signup, login, logout, "forgot password"
   (demo reset flow), session persistence, protected routes
-- **Onboarding** — create a household or join one by invite code, add
+- **Onboarding** - create a household or join one by invite code, add
   roommates, set preferences
-- **Household roles** — Owner / Admin / Member, enforced in the UI
+- **Household roles** - Owner / Admin / Member, enforced in the UI
   (`utils/permissions.js`), not just decorative badges
-- **Expenses** — equal / exact / percentage / share-based splitting, with a
+- **Expenses** - equal / exact / percentage / share-based splitting, with a
   debt-simplifying settlement engine (see below)
-- **Settlements** — live balances, minimal-transaction suggestions, manual
+- **Settlements** - live balances, minimal-transaction suggestions, manual
   payment recording, history
-- **Recurring bills** — rent, internet, electricity; due-date tracking;
+- **Recurring bills** - rent, internet, electricity; due-date tracking;
   marking a bill paid auto-creates a linked Expense and advances it to its
   next cycle
-- **Chores** — one-off or weekly-rotating, with ad-hoc reassignment
+- **Chores** - one-off or weekly-rotating, with ad-hoc reassignment
   overrides that don't break the rotation
-- **Groceries & shared inventory** — a shopping list plus long-running stock
+- **Groceries & shared inventory** - a shopping list plus long-running stock
   levels (available / low / out)
-- **Maintenance tracking** — reported → assigned → in progress → resolved
-- **Shared calendar** — bills, one-off chore due dates, and maintenance
+- **Maintenance tracking** - reported → assigned → in progress → resolved
+- **Shared calendar** - bills, one-off chore due dates, and maintenance
   reports in one month view, plus this week's chore rotation
-- **Analytics** — category breakdown, 3-month spending trend, per-member
-  contribution, budget usage — charted with Recharts
-- **Notifications** — stored, actionable notifications plus computed
+- **Analytics** - category breakdown, 3-month spending trend, per-member
+  contribution, budget usage - charted with Recharts
+- **Notifications** - stored, actionable notifications plus computed
   reminders (due-soon/overdue bills, overdue chores) that never go stale
 - **Activity feed**, **member profiles**, **global search**, **light/dark
   theme**, **responsive layout** (sidebar on desktop, bottom nav on mobile),
@@ -54,7 +54,7 @@ touching the UI.
 
 React 19 + Vite, JavaScript, React Router, React Context, Recharts,
 hand-rolled CSS design system (no UI framework), Vitest for unit tests.
-No backend, no database, no third-party auth — `localStorage` only.
+No backend, no database, no third-party auth - `localStorage` only.
 
 ## Architecture
 
@@ -67,7 +67,7 @@ src/
 ├── pages/             One file per route (Dashboard.jsx, Expenses.jsx, ...)
 ├── context/           AuthContext, HouseholdContext, ToastContext
 ├── hooks/             useExpenses, useBills, useChores, ... + useLocalStorage
-├── services/          One module per domain — the ONLY code that touches
+├── services/          One module per domain - the ONLY code that touches
 │                      storageService. Pure business logic + validation.
 ├── utils/             calculations.js, validators.js, formatters.js, ...
 └── data/demoData.js   Seeds a full realistic demo household
@@ -86,12 +86,12 @@ later touches ~12 files, not 70.
 `utils/calculations.js` does all money math in **integer paise** to avoid
 floating-point drift, and implements:
 
-- **Split resolution** (`getExpenseSharesPaise`) — equal/percentage/shares
+- **Split resolution** (`getExpenseSharesPaise`) - equal/percentage/shares
   use a largest-remainder distribution so shares always sum exactly to the
   total; exact splits are validated to sum to the total up front.
-- **Balance computation** (`computeBalances`) — for every member:
+- **Balance computation** (`computeBalances`) - for every member:
   `balance = amountPaid − amountOwed`, adjusted for recorded settlements.
-- **Debt simplification** (`simplifyDebts`) — a greedy
+- **Debt simplification** (`simplifyDebts`) - a greedy
   largest-creditor/largest-debtor match that reduces N-way debts to a
   near-minimal set of "A pays B" transactions.
 
@@ -104,7 +104,7 @@ Example: A, B, C split a ₹3,000 dinner equally, A paid. Balances come out
 There is no backend, so `services/authService.js` stores plain-string
 passwords in `localStorage` purely to simulate a real signup → login →
 session → logout flow end to end. **This is explicitly not
-production-secure authentication** — the Login/Signup pages say so, and
+production-secure authentication** - the Login/Signup pages say so, and
 the code comments in `authService.js` say so. The rest of the app only
 talks to `AuthContext`, never to `authService` or `localStorage` directly,
 so replacing this with real JWT/OAuth/a backend call is a one-file change.
@@ -121,7 +121,7 @@ brief) purpose instead of being decorative.
 ## Demo data
 
 Click **"Try demo household"** on the landing page or login screen to seed
-a full household — 4 roommates, ~2 months of varied expenses (hitting every
+a full household - 4 roommates, ~2 months of varied expenses (hitting every
 split method and category), bills in every due-date state, chores mid
 rotation, a mixed grocery list, inventory at every stock level, maintenance
 issues across every status, and a populated activity/notification feed.
@@ -148,12 +148,12 @@ directory.
 React Frontend  →  API  →  Backend  →  Database
 ```
 
-`localStorage` now, a real database later — without a UI rewrite:
+`localStorage` now, a real database later - without a UI rewrite:
 
 1. Replace `storageService.js`'s functions with `fetch` calls to your API.
 2. Replace `authService.js`'s functions with real auth calls (JWT/OAuth/
    Firebase/Supabase/custom).
-3. Everything above that layer — hooks, context, pages, components — is
+3. Everything above that layer - hooks, context, pages, components - is
    unchanged, because none of it knows `localStorage` exists.
 
 ## What this project demonstrates
